@@ -1,0 +1,5 @@
+description = 'Payment use cases and posting port implementations.'
+
+dependencies {
+    implementation project(':domain')
+}

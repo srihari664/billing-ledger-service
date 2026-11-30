@@ -1,0 +1,7 @@
+# Keep personal and machine-specific data out of agent context and commits.
+.env
+.env.*
+!.env.example
+**/*credential*
+**/*secret*
+**/private-context/**

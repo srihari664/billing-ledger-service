@@ -33,15 +33,9 @@ Technologies are introduced when they solve a demonstrated need. For the first m
 - Payment, ledger entries, and the outbox row commit or roll back together.
 - Synthetic fixtures only; no card numbers, real customer data, credentials, or employer-owned information.
 
-## Project portfolio status
+## Project status
 
-| Repository | Status | Purpose |
-|---|---|---|
-| `billing-ledger-service` | In progress | Idempotent payments, balanced ledger posting, reconciliation |
-| `automation-control-plane` | Pending | Durable job orchestration with a constrained Python worker |
-| `iot-inventory-microservices` | Pending | Idempotent device telemetry and inventory movements |
-| `dataset-reliability-catalog` | Pending | Dataset ownership, lineage, and freshness visibility |
-| `openbao-workload-identity-lab` | Pending | Workload identity, short-lived credentials, and recovery drills |
+This README documents `billing-ledger-service` only. Its implementation status and verified checks are maintained in [`docs/ai/CURRENT_STATE.md`](docs/ai/CURRENT_STATE.md). Other portfolio projects maintain their own status in their respective repositories.
 
 ## Planned milestones
 

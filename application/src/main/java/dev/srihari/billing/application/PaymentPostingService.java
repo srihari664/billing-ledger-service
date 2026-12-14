@@ -37,7 +37,19 @@ public final class PaymentPostingService {
         }
     }
 
+    public static final class PaymentRejectedException extends RuntimeException {
+        public PaymentRejectedException(String message) {
+            super(message);
+        }
+    }
+
     /** A persistence implementation must hash the canonical command and atomically persist all effects. */
+    public static final class IdempotencyConflictException extends RuntimeException {
+        public IdempotencyConflictException() {
+            super("Idempotency key was already used for a different payment request");
+        }
+    }
+
     public interface PaymentPostingPort {
         PaymentReceipt post(PostPayment command);
     }

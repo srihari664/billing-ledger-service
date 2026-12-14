@@ -23,6 +23,16 @@ class PaymentPostingServiceTest {
     }
 
     @Test
+    void propagatesInvoiceRejectionWithoutReportingPaymentAsPosted() {
+        PaymentPostingService service = new PaymentPostingService(command -> {
+            throw new PaymentPostingService.PaymentRejectedException("invoice is not payable");
+        });
+
+        assertThrows(PaymentPostingService.PaymentRejectedException.class,
+                () -> service.post(command(Money.of("125.00", "USD"))));
+    }
+
+    @Test
     void acceptsPositivePaymentAndReturnsReceipt() {
         UUID paymentId = UUID.randomUUID();
         PaymentPostingService service = new PaymentPostingService(command ->

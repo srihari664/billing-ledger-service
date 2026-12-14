@@ -47,4 +47,37 @@ class PaymentControllerTest {
 
         verify(port).post(any(PaymentPostingService.PostPayment.class));
     }
+
+    @Test
+    void returnsUnprocessableEntityWhenPaymentCannotBeAppliedToInvoice() throws Exception {
+        org.mockito.Mockito.doThrow(new PaymentPostingService.PaymentRejectedException(
+                        "Invoice is missing, does not match the payment, or is not open"))
+                .when(port).post(any());
+
+        mvc.perform(post("/api/v1/payments")
+                        .header("Idempotency-Key", "demo-request-002")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"accountId":"00000000-0000-0000-0000-000000000001",
+                                 "invoiceId":"00000000-0000-0000-0000-000000000002",
+                                 "amount":125.00,"currency":"USD"}
+                                """))
+                .andExpect(status().isUnprocessableEntity());
+    }
+
+    @Test
+    void returnsConflictWhenIdempotencyKeyIsReusedWithDifferentRequest() throws Exception {
+        org.mockito.Mockito.doThrow(new PaymentPostingService.IdempotencyConflictException())
+                .when(port).post(any());
+
+        mvc.perform(post("/api/v1/payments")
+                        .header("Idempotency-Key", "demo-request-001")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"accountId":"00000000-0000-0000-0000-000000000001",
+                                 "invoiceId":"00000000-0000-0000-0000-000000000002",
+                                 "amount":126.00,"currency":"USD"}
+                                """))
+                .andExpect(status().isConflict());
+    }
 }
